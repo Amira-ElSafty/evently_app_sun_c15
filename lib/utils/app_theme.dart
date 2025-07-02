@@ -5,8 +5,20 @@ import 'package:flutter/material.dart';
 class AppTheme {
   static final ThemeData lightTheme = ThemeData(
       primaryColor: AppColors.primaryLight,
+      focusColor: AppColors.whiteColor,
       scaffoldBackgroundColor: AppColors.whiteBgColor,
-    textTheme: TextTheme(headlineLarge: AppStyles.bold20Black),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.primaryLight,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(30),
+          bottomRight: Radius.circular(30),
+        )),
+      ),
+      textTheme: TextTheme(
+          headlineLarge: AppStyles.bold20Black,
+          headlineMedium: AppStyles.medium16Primary,
+          headlineSmall: AppStyles.medium16White),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
           backgroundColor: AppColors.transparentColor,
           type: BottomNavigationBarType.fixed,
@@ -31,8 +43,20 @@ class AppTheme {
 
   static final ThemeData darkTheme = ThemeData(
       primaryColor: AppColors.primaryDark,
+      focusColor: AppColors.primaryLight,
       scaffoldBackgroundColor: AppColors.primaryDark,
-      textTheme: TextTheme(headlineLarge: AppStyles.bold20White),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.primaryDark,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(30),
+          bottomRight: Radius.circular(30),
+        )),
+      ),
+      textTheme: TextTheme(
+          headlineLarge: AppStyles.bold20White,
+          headlineMedium: AppStyles.medium16White,
+          headlineSmall: AppStyles.medium16White),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
           backgroundColor: AppColors.transparentColor,
           type: BottomNavigationBarType.fixed,
