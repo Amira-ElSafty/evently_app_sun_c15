@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppLanguageProvider extends ChangeNotifier {
   //todo: data
-  String appLanguage = 'ar';
+  String appLanguage = 'en';
 
   //todo: function to change data
   void changeLanguage(String newLanguage) {
