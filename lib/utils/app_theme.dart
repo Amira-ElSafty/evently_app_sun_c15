@@ -8,7 +8,6 @@ class AppTheme {
       focusColor: AppColors.whiteColor,
       scaffoldBackgroundColor: AppColors.whiteBgColor,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.primaryLight,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(30),
@@ -46,7 +45,6 @@ class AppTheme {
       focusColor: AppColors.primaryLight,
       scaffoldBackgroundColor: AppColors.primaryDark,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.primaryDark,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(30),

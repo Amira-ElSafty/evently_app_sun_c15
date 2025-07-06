@@ -2,6 +2,7 @@ import 'package:evently_sun_c15/providers/app_language_provider.dart';
 import 'package:evently_sun_c15/providers/app_theme_provider.dart';
 import 'package:evently_sun_c15/ui/home/tabs/profile/language/language_bottom_sheet.dart';
 import 'package:evently_sun_c15/ui/home/tabs/profile/theme/theme_bottom_sheet.dart';
+import 'package:evently_sun_c15/ui/home/widgets/custom_elevated_button.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
 import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
@@ -27,7 +28,7 @@ class _ProfileTabState extends State<ProfileTab> {
       appBar: AppBar(
         backgroundColor: AppColors.primaryLight,
         toolbarHeight: height * 0.18,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(bottomLeft: Radius.circular(50))),
         title: Padding(
           padding: EdgeInsets.only(bottom: height * 0.02),
@@ -58,7 +59,7 @@ class _ProfileTabState extends State<ProfileTab> {
         padding: EdgeInsets.symmetric(
             horizontal: width * 0.04, vertical: height * 0.04),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
               AppLocalizations.of(context)!.language,
@@ -84,7 +85,7 @@ class _ProfileTabState extends State<ProfileTab> {
                           : AppLocalizations.of(context)!.arabic,
                       style: AppStyles.bold20Primary,
                     ),
-                    Icon(
+                    const Icon(
                       Icons.arrow_drop_down_outlined,
                       size: 40,
                       color: AppColors.primaryLight,
@@ -120,7 +121,7 @@ class _ProfileTabState extends State<ProfileTab> {
                           : AppLocalizations.of(context)!.light,
                       style: AppStyles.bold20Primary,
                     ),
-                    Icon(
+                    const Icon(
                       Icons.arrow_drop_down_outlined,
                       size: 40,
                       color: AppColors.primaryLight,
@@ -129,33 +130,25 @@ class _ProfileTabState extends State<ProfileTab> {
                 ),
               ),
             ),
-            Spacer(),
-            ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(
-                        vertical: height * 0.02, horizontal: width * 0.04),
-                    backgroundColor: AppColors.redColor,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16))),
-                onPressed: () {
-                  //todo: logout
-                },
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.logout,
-                      size: 35,
-                      color: AppColors.whiteBgColor,
-                    ),
-                    SizedBox(
-                      width: width * 0.02,
-                    ),
-                    Text(
-                      AppLocalizations.of(context)!.logout,
-                      style: AppStyles.regular20White,
-                    )
-                  ],
-                ))
+            const Spacer(),
+            CustomElevatedButton(
+              onPressed: () {
+                //todo: logout
+                //todo: navigate to login screen
+              },
+              backgroundColor: AppColors.redColor,
+              hasIcon: true,
+              iconWidget: Padding(
+                padding: EdgeInsets.only(left: width * 0.04),
+                child: const Icon(
+                  Icons.logout,
+                  size: 35,
+                  color: AppColors.whiteBgColor,
+                ),
+              ),
+              text: AppLocalizations.of(context)!.logout,
+              textStyle: AppStyles.regular20White,
+            )
           ],
         ),
       ),
@@ -165,14 +158,14 @@ class _ProfileTabState extends State<ProfileTab> {
   void showLanguageBottomSheet() {
     showModalBottomSheet(
       context: context,
-      builder: (context) => LanguageBottomSheet(),
+      builder: (context) => const LanguageBottomSheet(),
     );
   }
 
   void showThemeBottomSheet() {
     showModalBottomSheet(
       context: context,
-      builder: (context) => ThemeBottomSheet(),
+      builder: (context) => const ThemeBottomSheet(),
     );
   }
 }

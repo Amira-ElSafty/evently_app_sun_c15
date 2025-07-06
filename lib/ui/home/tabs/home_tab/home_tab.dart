@@ -34,6 +34,7 @@ class _HomeTabState extends State<HomeTab> {
     ];
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Theme.of(context).primaryColor,
         title: Row(
           children: [
             Column(
@@ -69,6 +70,7 @@ class _HomeTabState extends State<HomeTab> {
           ],
         ),
         bottom: AppBar(
+          backgroundColor: Theme.of(context).primaryColor,
           toolbarHeight: height * 0.1,
           title: Column(
             children: [
