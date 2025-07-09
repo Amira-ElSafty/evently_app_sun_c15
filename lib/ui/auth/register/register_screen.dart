@@ -35,6 +35,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Scaffold(
         appBar: AppBar(
           backgroundColor: AppColors.whiteBgColor,
+          iconTheme: const IconThemeData(color: AppColors.blackColor),
           centerTitle: true,
           title: Text(
             AppLocalizations.of(context)!.register,

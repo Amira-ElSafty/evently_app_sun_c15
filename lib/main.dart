@@ -2,6 +2,7 @@ import 'package:evently_sun_c15/providers/app_language_provider.dart';
 import 'package:evently_sun_c15/providers/app_theme_provider.dart';
 import 'package:evently_sun_c15/ui/auth/login/login_screen.dart';
 import 'package:evently_sun_c15/ui/auth/register/register_screen.dart';
+import 'package:evently_sun_c15/ui/home/add_event/add_event.dart';
 import 'package:evently_sun_c15/ui/home/home_screen.dart';
 import 'package:evently_sun_c15/utils/app_routes.dart';
 import 'package:evently_sun_c15/utils/app_theme.dart';
@@ -29,11 +30,12 @@ class MyApp extends StatelessWidget {
     var themeProvider = Provider.of<AppThemeProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.loginRouteName,
+      initialRoute: AppRoutes.homeRouteName,
       routes: {
         AppRoutes.homeRouteName: (context) => HomeScreen(),
         AppRoutes.loginRouteName: (context) => LoginScreen(),
         AppRoutes.registerRouteName: (context) => RegisterScreen(),
+        AppRoutes.addEventRouteName: (context) => AddEvent(),
       },
       locale: Locale(languageProvider.appLanguage),
       localizationsDelegates: AppLocalizations.localizationsDelegates,

@@ -4,6 +4,7 @@ import 'package:evently_sun_c15/ui/home/tabs/map/map_tab.dart';
 import 'package:evently_sun_c15/ui/home/tabs/profile/profile_tab.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
 import 'package:evently_sun_c15/utils/app_colors.dart';
+import 'package:evently_sun_c15/utils/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -62,6 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           //todo: navigate to create event screen
+          Navigator.of(context).pushNamed(AppRoutes.addEventRouteName);
         },
         child: const Icon(
           Icons.add,

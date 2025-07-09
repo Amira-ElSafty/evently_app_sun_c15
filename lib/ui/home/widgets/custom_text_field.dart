@@ -30,6 +30,7 @@ class CustomTextFormField extends StatelessWidget {
   bool obscureText;
 
   String? obscuringCharacter;
+  int? maxLines;
 
   CustomTextFormField({
     super.key,
@@ -41,6 +42,7 @@ class CustomTextFormField extends StatelessWidget {
     this.labelStyle,
     this.prefixIcon,
     this.suffixIcon,
+    this.maxLines,
     required this.controller,
     this.validator,
     this.keyboardType = TextInputType.text,
@@ -51,6 +53,7 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      maxLines: maxLines ?? 1,
       decoration: InputDecoration(
           enabledBorder:
               builtDecorationBorder(colorBorderSide: colorBorderSide),
