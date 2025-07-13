@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "434433870133",
+    "project_id": "evently-sun-c15-ebde2",
+    "storage_bucket": "evently-sun-c15-ebde2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:434433870133:android:1201110ea42beb5068247c",
+        "android_client_info": {
+          "package_name": "com.example.evently_sun_c15"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_aEVBD3_QsgZ-MzYPlXlv4YNPohimXJg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,3 +1,4 @@
+import 'package:evently_sun_c15/model/event.dart';
 import 'package:evently_sun_c15/providers/app_theme_provider.dart';
 import 'package:evently_sun_c15/ui/home/add_event/widgets/date_or_time_widget.dart';
 import 'package:evently_sun_c15/ui/home/tabs/home_tab/widget/event_tab_item.dart';
@@ -6,6 +7,7 @@ import 'package:evently_sun_c15/ui/home/widgets/custom_text_field.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
 import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
+import 'package:evently_sun_c15/utils/firebase_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
@@ -21,16 +23,14 @@ class AddEvent extends StatefulWidget {
 class _AddEventState extends State<AddEvent> {
   int selectedIndex = 0;
 
-  String selectedEventImages = '';
-  String selectedEventNames = '';
+  String selectedEventImage = '';
+  String selectedEventName = '';
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
   var formKey = GlobalKey<FormState>();
   DateTime? selectedDate;
-
   String formatedDate = '';
   TimeOfDay? selectedTime;
-
   String formatedTime = '';
 
   @override
@@ -72,9 +72,8 @@ class _AddEventState extends State<AddEvent> {
     //   AppLocalizations.of(context)!.eating : AppAssets.eatingImage,
     //
     // };
-    selectedEventImages = eventImagesList[selectedIndex]; //todo: selectedImage
-    selectedEventNames =
-        eventsNameList[selectedIndex]; //todo: selectedEventName
+    selectedEventImage = eventImagesList[selectedIndex]; //todo: selectedImage
+    selectedEventName = eventsNameList[selectedIndex]; //todo: selectedEventName
 
     return Scaffold(
       appBar: AppBar(
@@ -92,7 +91,7 @@ class _AddEventState extends State<AddEvent> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: Image.asset(selectedEventImages
+                child: Image.asset(selectedEventImage
                     // eventMap[eventsNameList[selectedIndex]]!
                     ),
               ),
@@ -303,6 +302,22 @@ class _AddEventState extends State<AddEvent> {
   void addEvent() {
     if (formKey.currentState?.validate() == true) {
       //todo: add event to firebase fire store (data base)
+      Event event = Event(
+          title: titleController.text,
+          description: descriptionController.text,
+          eventImage: selectedEventImage,
+          eventName: selectedEventName,
+          eventDateTime: selectedDate!,
+          eventTime: formatedTime);
+      FirebaseUtils.addEventToFireStore(event).timeout(
+        Duration(milliseconds: 500),
+        onTimeout: () {
+          //todo: alert dialog , toast , snack bar
+          print('Event added successfully.');
+          Navigator.pop(context);
+        },
+      );
+      ;
     }
   }
 }
