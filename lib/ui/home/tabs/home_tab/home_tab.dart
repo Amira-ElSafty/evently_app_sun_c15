@@ -1,3 +1,4 @@
+import 'package:evently_sun_c15/providers/events_list_provider.dart';
 import 'package:evently_sun_c15/ui/home/tabs/home_tab/widget/event_item.dart';
 import 'package:evently_sun_c15/ui/home/tabs/home_tab/widget/event_tab_item.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
@@ -5,6 +6,7 @@ import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
@@ -14,24 +16,17 @@ class HomeTab extends StatefulWidget {
 }
 
 class _HomeTabState extends State<HomeTab> {
-  int selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
-    List<String> eventsNameList = [
-      AppLocalizations.of(context)!.all,
-      AppLocalizations.of(context)!.sport,
-      AppLocalizations.of(context)!.birthday,
-      AppLocalizations.of(context)!.meeting,
-      AppLocalizations.of(context)!.gaming,
-      AppLocalizations.of(context)!.workshop,
-      AppLocalizations.of(context)!.book_club,
-      AppLocalizations.of(context)!.exhibition,
-      AppLocalizations.of(context)!.holiday,
-      AppLocalizations.of(context)!.eating,
-    ];
+    var eventListProvider = Provider.of<EventsListProvider>(context);
+    eventListProvider.getEventsNameList(context);
+    if (eventListProvider.eventsList.isEmpty) {
+      eventListProvider.getAllEvents();
+    }
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).primaryColor,
@@ -90,14 +85,14 @@ class _HomeTabState extends State<HomeTab> {
                 height: height * 0.01,
               ),
               DefaultTabController(
-                  length: eventsNameList.length,
+                  length: eventListProvider.eventsNameList.length,
                   child: TabBar(
                     isScrollable: true,
                     tabAlignment: TabAlignment.start,
                     labelPadding: EdgeInsets.zero,
                     indicatorColor: AppColors.transparentColor,
                     dividerColor: AppColors.transparentColor,
-                    tabs: eventsNameList.map(
+                    tabs: eventListProvider.eventsNameList.map(
                       (eventName) {
                         return EventTabItem(
                             selectedTextStyle:
@@ -105,19 +100,14 @@ class _HomeTabState extends State<HomeTab> {
                             unSelectedTextStyle:
                                 Theme.of(context).textTheme.headlineSmall!,
                             selectedBgColor: Theme.of(context).focusColor,
-                            isSelected: selectedIndex ==
-                                eventsNameList.indexOf(eventName),
+                            isSelected: eventListProvider.selectedIndex ==
+                                eventListProvider.eventsNameList
+                                    .indexOf(eventName),
                             eventName: eventName);
                       },
                     ).toList(),
                     onTap: (index) {
-                      print('before change selected index');
-                      selectedIndex = index;
-                      print('index: $index');
-                      print('selectedIndex: $selectedIndex');
-                      print('after change selected index');
-                      setState(() {});
-                      print('after calling set state');
+                      eventListProvider.changeSelectedIndex(index);
                     },
                   ))
             ],
@@ -127,17 +117,26 @@ class _HomeTabState extends State<HomeTab> {
       body: Column(
         children: [
           Expanded(
-              child: ListView.separated(
-                  padding: EdgeInsets.only(top: height * 0.02),
+              child: eventListProvider.filterEventsList.isEmpty
+                  ? Center(
+                      child: Text(
+                        AppLocalizations.of(context)!.no_events_found,
+                        style: AppStyles.bold16Black,
+                      ),
+                    )
+                  : ListView.separated(
+                      padding: EdgeInsets.only(top: height * 0.02),
                   itemBuilder: (context, index) {
-                    return EventItem();
-                  },
+                        return EventItem(
+                          event: eventListProvider.filterEventsList[index],
+                        );
+                      },
                   separatorBuilder: (context, index) {
                     return SizedBox(
                       height: height * 0.02,
                     );
                   },
-                  itemCount: 20))
+                      itemCount: eventListProvider.filterEventsList.length))
         ],
       ),
     );

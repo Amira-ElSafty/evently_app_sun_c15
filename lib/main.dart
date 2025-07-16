@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_sun_c15/providers/app_language_provider.dart';
 import 'package:evently_sun_c15/providers/app_theme_provider.dart';
+import 'package:evently_sun_c15/providers/events_list_provider.dart';
 import 'package:evently_sun_c15/ui/auth/login/login_screen.dart';
 import 'package:evently_sun_c15/ui/auth/register/register_screen.dart';
 import 'package:evently_sun_c15/ui/home/add_event/add_event.dart';
@@ -27,6 +28,9 @@ void main() async {
     ChangeNotifierProvider(
       create: (context) => AppThemeProvider(),
     ),
+    ChangeNotifierProvider(
+      create: (context) => EventsListProvider(),
+    )
   ], child: const MyApp()));
 }
 

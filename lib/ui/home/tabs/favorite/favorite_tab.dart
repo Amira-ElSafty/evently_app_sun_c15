@@ -5,8 +5,6 @@ import 'package:evently_sun_c15/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../home_tab/widget/event_item.dart';
-
 class FavoriteTab extends StatelessWidget {
   FavoriteTab({super.key});
 
@@ -37,7 +35,7 @@ class FavoriteTab extends StatelessWidget {
           child: ListView.separated(
               padding: EdgeInsets.only(top: height * 0.02),
               itemBuilder: (context, index) {
-                return EventItem();
+                return Container();
               },
               separatorBuilder: (context, index) {
                 return SizedBox(

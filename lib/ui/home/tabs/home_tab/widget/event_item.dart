@@ -1,10 +1,14 @@
+import 'package:evently_sun_c15/model/event.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
 import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class EventItem extends StatelessWidget {
-  const EventItem({super.key});
+  Event event;
+
+  EventItem({super.key, required this.event});
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +20,8 @@ class EventItem extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.primaryLight, width: 2),
-        image: const DecorationImage(
-            fit: BoxFit.fill, image: AssetImage(AppAssets.birthdayImage)),
+        image: DecorationImage(
+            fit: BoxFit.fill, image: AssetImage(event.eventImage)),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -34,11 +38,11 @@ class EventItem extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  '22',
+                  event.eventDateTime.day.toString(),
                   style: AppStyles.bold20Primary,
                 ),
                 Text(
-                  'Nov',
+                  DateFormat('MMM').format(event.eventDateTime),
                   style: AppStyles.bold14Primary,
                 ),
               ],
@@ -58,7 +62,7 @@ class EventItem extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'This is a Birthday Party ',
+                    event.title,
                     style: AppStyles.bold14Black,
                   ),
                 ),

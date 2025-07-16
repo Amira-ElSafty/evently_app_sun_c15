@@ -1,5 +1,6 @@
 import 'package:evently_sun_c15/model/event.dart';
 import 'package:evently_sun_c15/providers/app_theme_provider.dart';
+import 'package:evently_sun_c15/providers/events_list_provider.dart';
 import 'package:evently_sun_c15/ui/home/add_event/widgets/date_or_time_widget.dart';
 import 'package:evently_sun_c15/ui/home/tabs/home_tab/widget/event_tab_item.dart';
 import 'package:evently_sun_c15/ui/home/widgets/custom_elevated_button.dart';
@@ -8,6 +9,7 @@ import 'package:evently_sun_c15/utils/app_assets.dart';
 import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
 import 'package:evently_sun_c15/utils/firebase_utils.dart';
+import 'package:evently_sun_c15/utils/toast_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
@@ -32,12 +34,16 @@ class _AddEventState extends State<AddEvent> {
   String formatedDate = '';
   TimeOfDay? selectedTime;
   String formatedTime = '';
+  late EventsListProvider eventsListProvider;
+
+  bool isSubmitted = false;
 
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     var themeProvider = Provider.of<AppThemeProvider>(context);
+    eventsListProvider = Provider.of<EventsListProvider>(context);
     List<String> eventsNameList = [
       AppLocalizations.of(context)!.sport,
       AppLocalizations.of(context)!.birthday,
@@ -204,6 +210,13 @@ class _AddEventState extends State<AddEvent> {
                         // '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
                         ,
                         onChooseDateOrTimeClick: chooseDate),
+                    Visibility(
+                        visible: selectedDate == null && isSubmitted == true,
+                        child: Text(
+                          'Please Choose Date',
+                          style: AppStyles.medium16Black
+                              .copyWith(color: AppColors.redColor),
+                        )),
                     DateOrTimeWidget(
                         iconDateOrTime: AppAssets.iconTime,
                         eventDateOrTime:
@@ -212,6 +225,13 @@ class _AddEventState extends State<AddEvent> {
                             ? AppLocalizations.of(context)!.choose_time
                             : formatedTime,
                         onChooseDateOrTimeClick: chooseTime),
+                    Visibility(
+                        visible: selectedTime == null && isSubmitted == true,
+                        child: Text(
+                          'Please Choose Time',
+                          style: AppStyles.medium16Black
+                              .copyWith(color: AppColors.redColor),
+                        )),
                     SizedBox(
                       height: height * 0.01,
                     ),
@@ -300,7 +320,11 @@ class _AddEventState extends State<AddEvent> {
   }
 
   void addEvent() {
-    if (formKey.currentState?.validate() == true) {
+    isSubmitted = true;
+    setState(() {});
+    if (formKey.currentState?.validate() == true &&
+        selectedDate != null &&
+        selectedTime != null) {
       //todo: add event to firebase fire store (data base)
       Event event = Event(
           title: titleController.text,
@@ -313,7 +337,12 @@ class _AddEventState extends State<AddEvent> {
         Duration(milliseconds: 500),
         onTimeout: () {
           //todo: alert dialog , toast , snack bar
-          print('Event added successfully.');
+          ToastUtils.toastMsg(
+              msg: 'Event added Successfully.',
+              backgroundColor: AppColors.primaryLight,
+              textColor: AppColors.whiteColor);
+          //todo: get all events => refresh
+          eventsListProvider.getAllEvents();
           Navigator.pop(context);
         },
       );
