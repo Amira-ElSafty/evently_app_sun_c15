@@ -1,9 +1,11 @@
 import 'package:evently_sun_c15/model/event.dart';
+import 'package:evently_sun_c15/providers/events_list_provider.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
 import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class EventItem extends StatelessWidget {
   Event event;
@@ -14,6 +16,7 @@ class EventItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
+    var eventListProvider = Provider.of<EventsListProvider>(context);
     return Container(
       margin: EdgeInsets.symmetric(horizontal: width * 0.04),
       height: height * 0.31,
@@ -69,9 +72,15 @@ class EventItem extends StatelessWidget {
                 InkWell(
                   onTap: () {
                     //todo: add event to favorite
+                    eventListProvider.updateIsFavorite(event);
                   },
-                  child: Image.asset(
-                    AppAssets.iconFavorite,
+                  child: event.isFavorite == true
+                      ? Image.asset(
+                          AppAssets.iconFavoriteSelected,
+                          color: AppColors.primaryLight,
+                        )
+                      : Image.asset(
+                          AppAssets.iconFavorite,
                     color: AppColors.primaryLight,
                   ),
                 )

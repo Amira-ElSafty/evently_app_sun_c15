@@ -1,4 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:evently_sun_c15/utils/app_colors.dart';
+import 'package:evently_sun_c15/utils/toast_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -10,6 +12,7 @@ class EventsListProvider extends ChangeNotifier {
   List<Event> eventsList = [];
   List<Event> filterEventsList = [];
   List<String> eventsNameList = [];
+  List<Event> favoriteEventList = [];
   int selectedIndex = 0;
 
   List<String> getEventsNameList(BuildContext context) {
@@ -86,6 +89,39 @@ class EventsListProvider extends ChangeNotifier {
         return doc.data();
       },
     ).toList();
+    notifyListeners();
+  }
+
+  void updateIsFavorite(Event event) {
+    //todo: update is favorite
+    FirebaseUtils.getEventsCollection()
+        .doc(event.id)
+        .update({'is_favorite': !event.isFavorite}).timeout(
+            Duration(milliseconds: 500), onTimeout: () {
+      ToastUtils.toastMsg(
+          msg: 'Event updated Successfully.',
+          backgroundColor: AppColors.greenColor,
+          textColor: AppColors.whiteColor);
+    });
+    //todo: get all events , filter events
+    selectedIndex == 0 ? getAllEvents() : getFilterEvents();
+    //todo: get all favorite events
+    getAllFavoriteEvents();
+    notifyListeners();
+  }
+
+  void getAllFavoriteEvents() async {
+    //todo: get all events
+    var querySnapshot = await FirebaseUtils.getEventsCollection().get();
+    eventsList = querySnapshot.docs.map(
+      (doc) {
+        return doc.data();
+      },
+    ).toList();
+    //todo: filter events => is favorite
+    favoriteEventList = eventsList.where((event) {
+      return event.isFavorite == true;
+    }).toList();
     notifyListeners();
   }
 
