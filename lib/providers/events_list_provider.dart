@@ -125,6 +125,17 @@ class EventsListProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void getAllFavoriteEventsFromFireStore() async {
+    var querySnapshot = await FirebaseUtils.getEventsCollection()
+        .orderBy('event_date_time')
+        .where('is_favorite', isEqualTo: true)
+        .get();
+    favoriteEventList = querySnapshot.docs.map((doc) {
+      return doc.data();
+    }).toList();
+    notifyListeners();
+  }
+
   void changeSelectedIndex(int newSelectedIndex) {
     selectedIndex = newSelectedIndex;
     selectedIndex == 0 ? getAllEvents() : getFilterEventsFromFireStore();

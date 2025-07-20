@@ -26,7 +26,8 @@ class _FavoriteTabState extends State<FavoriteTab> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       //todo: can execute after build
-      eventListProvider.getAllFavoriteEvents();
+      // eventListProvider.getAllFavoriteEvents();
+      eventListProvider.getAllFavoriteEventsFromFireStore();
     });
   }
 

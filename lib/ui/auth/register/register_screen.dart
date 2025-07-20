@@ -4,6 +4,8 @@ import 'package:evently_sun_c15/utils/app_assets.dart';
 import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_routes.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
+import 'package:evently_sun_c15/utils/dialog_utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -177,10 +179,73 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ));
   }
 
-  void register() {
+  void register() async {
     if (formKey.currentState?.validate() == true) {
       //todo: register
-      Navigator.pushReplacementNamed(context, AppRoutes.homeRouteName);
+      //todo: show loading
+      DialogUtils.showLoading(context: context, loadingText: 'Loading...');
+      try {
+        final credential =
+            await FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email: emailController.text,
+          password: passwordController.text,
+        );
+        //todo: hide loading
+        DialogUtils.hideLoading(context: context);
+        //todo: show Message
+        DialogUtils.showMessage(
+            context: context,
+            message: 'Register Successfully.',
+            title: 'Success',
+            posActionName: 'OK',
+            posAction: () {
+              Navigator.of(context)
+                  .pushReplacementNamed(AppRoutes.homeRouteName);
+            });
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'weak-password') {
+          //todo: hide loading
+          DialogUtils.hideLoading(context: context);
+          //todo: show Message
+          DialogUtils.showMessage(
+            context: context,
+            message: 'The password provided is too weak.',
+            title: 'Error',
+            posActionName: 'OK',
+          );
+        } else if (e.code == 'email-already-in-use') {
+          //todo: hide loading
+          DialogUtils.hideLoading(context: context);
+          //todo: show Message
+          DialogUtils.showMessage(
+            context: context,
+            message: 'The account already exists for that email.',
+            title: 'Error',
+            posActionName: 'OK',
+          );
+        } else if (e.code == 'network-request-failed') {
+          //todo: hide loading
+          DialogUtils.hideLoading(context: context);
+          //todo: show Message
+          DialogUtils.showMessage(
+            context: context,
+            message:
+                ' network error (such as timeout, interrupted connection or unreachable host) has occurred.',
+            title: 'Error',
+            posActionName: 'OK',
+          );
+        }
+      } catch (e) {
+        //todo: hide loading
+        DialogUtils.hideLoading(context: context);
+        //todo: show Message
+        DialogUtils.showMessage(
+          context: context,
+          message: e.toString(),
+          title: 'Error',
+          posActionName: 'OK',
+        );
+      }
     }
   }
 }
