@@ -1,3 +1,4 @@
+import 'package:evently_sun_c15/model/my_user.dart';
 import 'package:evently_sun_c15/ui/home/widgets/custom_elevated_button.dart';
 import 'package:evently_sun_c15/ui/home/widgets/custom_text_field.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
@@ -5,9 +6,14 @@ import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_routes.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
 import 'package:evently_sun_c15/utils/dialog_utils.dart';
+import 'package:evently_sun_c15/utils/firebase_utils.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
+
+import '../../../providers/events_list_provider.dart';
+import '../../../providers/user_provider.dart';
 
 class RegisterScreen extends StatefulWidget {
   RegisterScreen({super.key});
@@ -185,11 +191,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
       //todo: show loading
       DialogUtils.showLoading(context: context, loadingText: 'Loading...');
       try {
+        //todo: sign up in firebase auth
         final credential =
             await FirebaseAuth.instance.createUserWithEmailAndPassword(
           email: emailController.text,
           password: passwordController.text,
         );
+        //todo: save user to fireStore
+        MyUser myUser = MyUser(
+            id: credential.user?.uid ?? '',
+            name: nameController.text,
+            email: emailController.text);
+        await FirebaseUtils.addUserToFireStore(myUser);
+
+        //todo: save user in provider
+        var userProvider = Provider.of<UserProvider>(context, listen: false);
+        userProvider.updateUser(myUser);
+
+        var eventListProvider =
+            Provider.of<EventsListProvider>(context, listen: false);
+        eventListProvider.changeSelectedIndex(0, userProvider.currentUser!.id);
+        eventListProvider
+            .getAllFavoriteEventsFromFireStore(userProvider.currentUser!.id);
+
         //todo: hide loading
         DialogUtils.hideLoading(context: context);
         //todo: show Message
@@ -199,8 +223,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
             title: 'Success',
             posActionName: 'OK',
             posAction: () {
-              Navigator.of(context)
-                  .pushReplacementNamed(AppRoutes.homeRouteName);
+              Navigator.of(context).pushNamedAndRemoveUntil(
+                AppRoutes.homeRouteName,
+                (route) => false,
+              );
             });
       } on FirebaseAuthException catch (e) {
         if (e.code == 'weak-password') {

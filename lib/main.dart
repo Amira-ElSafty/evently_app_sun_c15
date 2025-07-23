@@ -1,7 +1,7 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_sun_c15/providers/app_language_provider.dart';
 import 'package:evently_sun_c15/providers/app_theme_provider.dart';
 import 'package:evently_sun_c15/providers/events_list_provider.dart';
+import 'package:evently_sun_c15/providers/user_provider.dart';
 import 'package:evently_sun_c15/ui/auth/login/login_screen.dart';
 import 'package:evently_sun_c15/ui/auth/register/register_screen.dart';
 import 'package:evently_sun_c15/ui/home/add_event/add_event.dart';
@@ -20,7 +20,7 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseFirestore.instance.disableNetwork(); //todo: offline
+  // await FirebaseFirestore.instance.disableNetwork(); //todo: offline
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(
       create: (context) => AppLanguageProvider(),
@@ -30,7 +30,10 @@ void main() async {
     ),
     ChangeNotifierProvider(
       create: (context) => EventsListProvider(),
-    )
+    ),
+    ChangeNotifierProvider(
+      create: (context) => UserProvider(),
+    ),
   ], child: const MyApp()));
 }
 

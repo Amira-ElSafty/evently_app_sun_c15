@@ -1,4 +1,5 @@
 import 'package:evently_sun_c15/providers/events_list_provider.dart';
+import 'package:evently_sun_c15/providers/user_provider.dart';
 import 'package:evently_sun_c15/ui/home/tabs/home_tab/widget/event_item.dart';
 import 'package:evently_sun_c15/ui/home/widgets/custom_text_field.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
@@ -18,6 +19,7 @@ class FavoriteTab extends StatefulWidget {
 class _FavoriteTabState extends State<FavoriteTab> {
   TextEditingController searchController = TextEditingController();
   late EventsListProvider eventListProvider;
+  late UserProvider userProvider;
 
   @override
   void initState() {
@@ -27,7 +29,8 @@ class _FavoriteTabState extends State<FavoriteTab> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       //todo: can execute after build
       // eventListProvider.getAllFavoriteEvents();
-      eventListProvider.getAllFavoriteEventsFromFireStore();
+      eventListProvider
+          .getAllFavoriteEventsFromFireStore(userProvider.currentUser!.id);
     });
   }
 
@@ -36,6 +39,7 @@ class _FavoriteTabState extends State<FavoriteTab> {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     eventListProvider = Provider.of<EventsListProvider>(context);
+    userProvider = Provider.of<UserProvider>(context);
     return SafeArea(
         child: Column(
       children: [

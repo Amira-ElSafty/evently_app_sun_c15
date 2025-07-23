@@ -1,3 +1,5 @@
+import 'package:evently_sun_c15/providers/events_list_provider.dart';
+import 'package:evently_sun_c15/providers/user_provider.dart';
 import 'package:evently_sun_c15/ui/home/widgets/custom_elevated_button.dart';
 import 'package:evently_sun_c15/ui/home/widgets/custom_text_field.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
@@ -5,9 +7,11 @@ import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_routes.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
 import 'package:evently_sun_c15/utils/dialog_utils.dart';
+import 'package:evently_sun_c15/utils/firebase_utils.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   LoginScreen({super.key});
@@ -194,9 +198,25 @@ class _LoginScreenState extends State<LoginScreen> {
       //todo: show loading
       DialogUtils.showLoading(context: context, loadingText: 'Waiting...');
       try {
+        //todo: sign in firebase auth
         final credential = await FirebaseAuth.instance
             .signInWithEmailAndPassword(
                 email: emailController.text, password: passwordController.text);
+        //todo: read user from fireStore
+        var user = await FirebaseUtils.readUserFromFireStore(
+            credential.user?.uid ?? '');
+        if (user == null) {
+          return;
+        }
+        //todo: save user in provider
+        var userProvider = Provider.of<UserProvider>(context, listen: false);
+        userProvider.updateUser(user);
+
+        var eventListProvider =
+            Provider.of<EventsListProvider>(context, listen: false);
+        eventListProvider.changeSelectedIndex(0, userProvider.currentUser!.id);
+        eventListProvider
+            .getAllFavoriteEventsFromFireStore(userProvider.currentUser!.id);
         //todo: hide loading
         DialogUtils.hideLoading(context: context);
         //todo: show Message

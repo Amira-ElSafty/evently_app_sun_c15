@@ -1,6 +1,7 @@
 import 'package:evently_sun_c15/model/event.dart';
 import 'package:evently_sun_c15/providers/app_theme_provider.dart';
 import 'package:evently_sun_c15/providers/events_list_provider.dart';
+import 'package:evently_sun_c15/providers/user_provider.dart';
 import 'package:evently_sun_c15/ui/home/add_event/widgets/date_or_time_widget.dart';
 import 'package:evently_sun_c15/ui/home/tabs/home_tab/widget/event_tab_item.dart';
 import 'package:evently_sun_c15/ui/home/widgets/custom_elevated_button.dart';
@@ -333,7 +334,19 @@ class _AddEventState extends State<AddEvent> {
           eventName: selectedEventName,
           eventDateTime: selectedDate!,
           eventTime: formatedTime);
-      FirebaseUtils.addEventToFireStore(event).timeout(
+      var userProvider = Provider.of<UserProvider>(context, listen: false);
+      FirebaseUtils.addEventToFireStore(event, userProvider.currentUser!.id)
+          .then(
+        (value) {
+          //todo: alert dialog , toast , snack bar
+          ToastUtils.toastMsg(
+              msg: 'Event added Successfully.',
+              backgroundColor: AppColors.primaryLight,
+              textColor: AppColors.whiteColor);
+          //todo: get all events => refresh
+          eventsListProvider.getAllEvents(userProvider.currentUser!.id);
+        },
+      ).timeout(
         Duration(milliseconds: 500),
         onTimeout: () {
           //todo: alert dialog , toast , snack bar
@@ -342,7 +355,7 @@ class _AddEventState extends State<AddEvent> {
               backgroundColor: AppColors.primaryLight,
               textColor: AppColors.whiteColor);
           //todo: get all events => refresh
-          eventsListProvider.getAllEvents();
+          eventsListProvider.getAllEvents(userProvider.currentUser!.id);
           Navigator.pop(context);
         },
       );

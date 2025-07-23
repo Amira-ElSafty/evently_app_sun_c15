@@ -1,4 +1,5 @@
 import 'package:evently_sun_c15/providers/events_list_provider.dart';
+import 'package:evently_sun_c15/providers/user_provider.dart';
 import 'package:evently_sun_c15/ui/home/tabs/home_tab/widget/event_item.dart';
 import 'package:evently_sun_c15/ui/home/tabs/home_tab/widget/event_tab_item.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
@@ -22,9 +23,10 @@ class _HomeTabState extends State<HomeTab> {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     var eventListProvider = Provider.of<EventsListProvider>(context);
+    var userProvider = Provider.of<UserProvider>(context);
     eventListProvider.getEventsNameList(context);
     if (eventListProvider.eventsList.isEmpty) {
-      eventListProvider.getAllEvents();
+      eventListProvider.getAllEvents(userProvider.currentUser!.id);
     }
 
     return Scaffold(
@@ -40,7 +42,7 @@ class _HomeTabState extends State<HomeTab> {
                   style: AppStyles.regular14White,
                 ),
                 Text(
-                  'Route Academy',
+                  userProvider.currentUser!.name,
                   style: AppStyles.bold24White,
                 ),
               ],
@@ -107,7 +109,8 @@ class _HomeTabState extends State<HomeTab> {
                       },
                     ).toList(),
                     onTap: (index) {
-                      eventListProvider.changeSelectedIndex(index);
+                      eventListProvider.changeSelectedIndex(
+                          index, userProvider.currentUser!.id);
                     },
                   ))
             ],

@@ -1,5 +1,6 @@
 import 'package:evently_sun_c15/model/event.dart';
 import 'package:evently_sun_c15/providers/events_list_provider.dart';
+import 'package:evently_sun_c15/providers/user_provider.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
 import 'package:evently_sun_c15/utils/app_colors.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
@@ -17,6 +18,7 @@ class EventItem extends StatelessWidget {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     var eventListProvider = Provider.of<EventsListProvider>(context);
+    var userProvider = Provider.of<UserProvider>(context);
     return Container(
       margin: EdgeInsets.symmetric(horizontal: width * 0.04),
       height: height * 0.31,
@@ -72,7 +74,8 @@ class EventItem extends StatelessWidget {
                 InkWell(
                   onTap: () {
                     //todo: add event to favorite
-                    eventListProvider.updateIsFavorite(event);
+                    eventListProvider.updateIsFavorite(
+                        event, userProvider.currentUser!.id);
                   },
                   child: event.isFavorite == true
                       ? Image.asset(

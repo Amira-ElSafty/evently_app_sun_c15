@@ -1,10 +1,13 @@
 import 'package:evently_sun_c15/providers/app_language_provider.dart';
 import 'package:evently_sun_c15/providers/app_theme_provider.dart';
+import 'package:evently_sun_c15/providers/events_list_provider.dart';
+import 'package:evently_sun_c15/providers/user_provider.dart';
 import 'package:evently_sun_c15/ui/home/tabs/profile/language/language_bottom_sheet.dart';
 import 'package:evently_sun_c15/ui/home/tabs/profile/theme/theme_bottom_sheet.dart';
 import 'package:evently_sun_c15/ui/home/widgets/custom_elevated_button.dart';
 import 'package:evently_sun_c15/utils/app_assets.dart';
 import 'package:evently_sun_c15/utils/app_colors.dart';
+import 'package:evently_sun_c15/utils/app_routes.dart';
 import 'package:evently_sun_c15/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -24,6 +27,8 @@ class _ProfileTabState extends State<ProfileTab> {
     var width = MediaQuery.of(context).size.width;
     var languageProvider = Provider.of<AppLanguageProvider>(context);
     var themeProvider = Provider.of<AppThemeProvider>(context);
+    var userProvider = Provider.of<UserProvider>(context);
+    var eventListProvider = Provider.of<EventsListProvider>(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppColors.primaryLight,
@@ -42,11 +47,11 @@ class _ProfileTabState extends State<ProfileTab> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Route Academy',
+                    userProvider.currentUser!.name,
                     style: AppStyles.bold24White,
                   ),
                   Text(
-                    'routeacademy@gmail.com',
+                    userProvider.currentUser!.email,
                     style: AppStyles.medium16White,
                   ),
                 ],
@@ -135,6 +140,11 @@ class _ProfileTabState extends State<ProfileTab> {
               onPressed: () {
                 //todo: logout
                 //todo: navigate to login screen
+                // eventListProvider.favoriteEventList = [];
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                  AppRoutes.loginRouteName,
+                  (route) => false,
+                );
               },
               backgroundColor: AppColors.redColor,
               hasIcon: true,

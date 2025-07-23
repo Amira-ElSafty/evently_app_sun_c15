@@ -30,10 +30,10 @@ class EventsListProvider extends ChangeNotifier {
     ];
   }
 
-  void getAllEvents() async {
+  void getAllEvents(String uId) async {
     //todo: get all events
     QuerySnapshot<Event> querySnapshot =
-        await FirebaseUtils.getEventsCollection().get();
+        await FirebaseUtils.getEventsCollection(uId).get();
 
     /// List<Event>  'List<QueryDocumentSnapshot<Event>>
     eventsList = querySnapshot.docs.map(
@@ -51,9 +51,9 @@ class EventsListProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void getFilterEvents() async {
+  void getFilterEvents(String uId) async {
     //todo: get all events
-    var querySnapshot = await FirebaseUtils.getEventsCollection().get();
+    var querySnapshot = await FirebaseUtils.getEventsCollection(uId).get();
     eventsList = querySnapshot.docs.map(
       (doc) {
         return doc.data();
@@ -79,8 +79,8 @@ class EventsListProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void getFilterEventsFromFireStore() async {
-    var querySnapshot = await FirebaseUtils.getEventsCollection()
+  void getFilterEventsFromFireStore(String uId) async {
+    var querySnapshot = await FirebaseUtils.getEventsCollection(uId)
         .orderBy('event_date_time')
         .where('event_name', isEqualTo: eventsNameList[selectedIndex])
         .get();
@@ -92,27 +92,42 @@ class EventsListProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateIsFavorite(Event event) {
+  void updateIsFavorite(Event event, String uId) {
     //todo: update is favorite
-    FirebaseUtils.getEventsCollection()
+    FirebaseUtils.getEventsCollection(uId)
         .doc(event.id)
-        .update({'is_favorite': !event.isFavorite}).timeout(
-            Duration(milliseconds: 500), onTimeout: () {
+        .update({'is_favorite': !event.isFavorite})
+        //todo: online
+        .then(
+      (value) {
+        ToastUtils.toastMsg(
+            msg: 'Event updated Successfully.',
+            backgroundColor: AppColors.greenColor,
+            textColor: AppColors.whiteColor);
+        //todo: get all events , filter events
+        selectedIndex == 0 ? getAllEvents(uId) : getFilterEvents(uId);
+        //todo: get all favorite events
+        getAllFavoriteEvents(uId);
+      },
+    )
+        //todo: offline
+        .timeout(Duration(milliseconds: 500), onTimeout: () {
       ToastUtils.toastMsg(
           msg: 'Event updated Successfully.',
           backgroundColor: AppColors.greenColor,
           textColor: AppColors.whiteColor);
+      //todo: get all events , filter events
+      selectedIndex == 0 ? getAllEvents(uId) : getFilterEvents(uId);
+      //todo: get all favorite events
+      getAllFavoriteEvents(uId);
     });
-    //todo: get all events , filter events
-    selectedIndex == 0 ? getAllEvents() : getFilterEvents();
-    //todo: get all favorite events
-    getAllFavoriteEvents();
+
     notifyListeners();
   }
 
-  void getAllFavoriteEvents() async {
+  void getAllFavoriteEvents(String uId) async {
     //todo: get all events
-    var querySnapshot = await FirebaseUtils.getEventsCollection().get();
+    var querySnapshot = await FirebaseUtils.getEventsCollection(uId).get();
     eventsList = querySnapshot.docs.map(
       (doc) {
         return doc.data();
@@ -125,8 +140,8 @@ class EventsListProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void getAllFavoriteEventsFromFireStore() async {
-    var querySnapshot = await FirebaseUtils.getEventsCollection()
+  void getAllFavoriteEventsFromFireStore(String uId) async {
+    var querySnapshot = await FirebaseUtils.getEventsCollection(uId)
         .orderBy('event_date_time')
         .where('is_favorite', isEqualTo: true)
         .get();
@@ -136,8 +151,8 @@ class EventsListProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void changeSelectedIndex(int newSelectedIndex) {
+  void changeSelectedIndex(int newSelectedIndex, String uId) {
     selectedIndex = newSelectedIndex;
-    selectedIndex == 0 ? getAllEvents() : getFilterEventsFromFireStore();
+    selectedIndex == 0 ? getAllEvents(uId) : getFilterEventsFromFireStore(uId);
   }
 }
